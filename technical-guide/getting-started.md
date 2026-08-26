@@ -200,6 +200,11 @@ You can check the correct name executing <code class="language-bash">docker ps</
 **NOTE:** This script only will works when you properly have the <code class="language-bash">enable-prepl-server</code>
 flag set on backend (is set by default on the latest docker-compose.yaml file)
 
+Once profiles exist, you can invite them to a team from the Penpot UI. If
+<code class="language-bash">disable-email-verification</code> is set (the default), the member is added to
+the team immediately — no invitation email or acceptance step is needed. This
+makes self-hosted team management straightforward even without an SMTP provider.
+
 You can find all configuration options in the [Configuration][1] section.
 
 

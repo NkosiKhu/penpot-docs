@@ -306,9 +306,12 @@ By default, <code class="language-bash">smpt</code> flag is disabled, the email 
 printed to the console, which means that the emails will be shown in the stdout.
 
 Note that if you plan to invite members to a team, it is recommended that you enable SMTP
-as they will need to login to their account after recieving the invite link sent an in email.
-It is currently not possible to just add someone to a team without them accepting an
-invatation email.
+as they will need to login to their account after recieving the invite link sent in an email.
+
+If you have both <code class="language-bash">disable-email-verification</code> and the invited user already has
+a profile (e.g. created via the <a href="../getting-started/#create-users-using-cli">management CLI</a>),
+the member is added to the team immediately without any email roundtrip. No SMTP is required
+for this workflow.
 
 If you have an SMTP service, uncomment the appropriate settings section in
 <code class="language-bash">docker-compose.yml</code> and configure those
@@ -448,7 +451,9 @@ PENPOT_FLAGS: [...] enable-demo-warning
 - <code class="language-bash">enable-backend-api-doc</code>: Enables the <code class="language-bash">/api/doc</code>
   endpoint that lists all rpc methods available on backend
 - <code class="language-bash">disable-email-verification</code>: Deactivates the email verification process
-   (only recommended for local or internal setups)
+   (only recommended for local or internal setups). When you invite an existing profile to a
+   team while this flag is active, the member is automatically added without requiring an
+   invitation email or acceptance step.
 - <code class="language-bash">disable-secure-session-cookies</code>: By default, Penpot uses the
   <code class="language-bash">secure</code> flag on cookies, this flag disables it;
   it is useful if you plan to serve Penpot under different
